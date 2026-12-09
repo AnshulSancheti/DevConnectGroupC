@@ -1,6 +1,5 @@
 package com.devconnect.DevConnect.dto.developer;
 
-import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.*;
 import java.util.*;
 
@@ -16,7 +15,7 @@ public class CreateDeveloperRequest {
     private String email;
 
     @NotBlank(message = "Bio is required and must not be blank")
-    @Size(max = 2000, message = "Bio must not exceed 2000 characters")
+    @Size(max = 1000, message = "Bio must not exceed 2000 characters")
     private String bio;
 
     @NotNull(message = "Years of experience is required")
@@ -30,16 +29,19 @@ public class CreateDeveloperRequest {
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
 
-    @NotNull(message = "Phone number cannot be null")
-    @Size (min = 10, max = 10, message = "Phone number cannot exceed 10 characters")
+    @NotBlank(message = "Phone number is required")
+    @Pattern(
+        regexp = "[0-9]{10}",
+        message = "Phone number must contain exactly 10 digits"
+    )
     private String phoneNumber;
-
+    
     @NotBlank (message = "City cannot be blank")
     @Size (max = 100, message = "City cannot exceed 100 characters")
     private String city;
 
-    @ManyToMany
-    private List<Long> skills;
+    
+    private List<Long> skillsIds;
 
 
     // Constructors
@@ -55,7 +57,7 @@ public class CreateDeveloperRequest {
             String linkedinUrl,
             String phoneNumber,
             String city,
-            List<Long> skills
+            List<Long> skillsIds
     ) {
         this.name = name;
         this.email = email;
@@ -64,7 +66,7 @@ public class CreateDeveloperRequest {
         this.githubUrl = githubUrl;
         this.linkedInUrl = linkedinUrl;
         this.phoneNumber = phoneNumber;
-        this.skills = skills;
+        this.skillsIds = skillsIds;
         this.city = city;
     }
 
@@ -128,11 +130,11 @@ public class CreateDeveloperRequest {
         this.phoneNumber = phoneNumber;
     }
 
-    public List<Long> getSkills(){
-        return skills;
+    public List<Long> getSkillsIds(){
+        return skillsIds;
     }
-    public void serSkills(List<Long> skills){
-        this.skills = skills;
+    public void setSkillsIds(List<Long> skillsIds){
+        this.skillsIds = skillsIds;
     }
 
     public String getCity(){
