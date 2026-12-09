@@ -1,6 +1,8 @@
 package com.devconnect.DevConnect.dto.developer;
 
+import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.*;
+import java.util.*;
 
 public class CreateDeveloperRequest {
 
@@ -20,13 +22,25 @@ public class CreateDeveloperRequest {
     @NotNull(message = "Years of experience is required")
     @PositiveOrZero(message = "Years of experience cannot be negative")
     @Max(value = 60, message = "Years of experience cannot exceed 60")
-    private Integer yearsOfExperience;
+    private Double yearsOfExperience;
 
     @Size(max = 255, message = "Github URL must not exceed 255 characters")
     private String githubUrl;
 
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
+
+    @NotNull(message = "Phone number cannot be null")
+    @Size (min = 10, max = 10, message = "Phone number cannot exceed 10 characters")
+    private String phoneNumber;
+
+    @NotBlank (message = "City cannot be blank")
+    @Size (max = 100, message = "City cannot exceed 100 characters")
+    private String city;
+
+    @ManyToMany
+    private List<Long> skills;
+
 
     // Constructors
 
@@ -36,9 +50,12 @@ public class CreateDeveloperRequest {
             String name,
             String email,
             String bio,
-            Integer yearsOfExperience,
+            Double yearsOfExperience,
             String githubUrl,
-            String linkedinUrl
+            String linkedinUrl,
+            String phoneNumber,
+            String city,
+            List<Long> skills
     ) {
         this.name = name;
         this.email = email;
@@ -46,6 +63,9 @@ public class CreateDeveloperRequest {
         this.yearsOfExperience = yearsOfExperience;
         this.githubUrl = githubUrl;
         this.linkedInUrl = linkedinUrl;
+        this.phoneNumber = phoneNumber;
+        this.skills = skills;
+        this.city = city;
     }
 
     // Getter and Setter Methods
@@ -76,11 +96,11 @@ public class CreateDeveloperRequest {
         this.bio = bio;
     }
 
-    public Integer getYearsOfExperience() {
+    public Double getYearsOfExperience() {
         return yearsOfExperience;
     }
 
-    public void setYearsOfExperience(Integer yearsOfExperience) {
+    public void setYearsOfExperience(Double yearsOfExperience) {
         this.yearsOfExperience = yearsOfExperience;
     }
 
@@ -98,5 +118,28 @@ public class CreateDeveloperRequest {
 
     public void setLinkedInUrl(String linkedInUrl) {
         this.linkedInUrl = linkedInUrl;
+    }
+
+    public String getPhoneNumber(){
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber){
+        this.phoneNumber = phoneNumber;
+    }
+
+    public List<Long> getSkills(){
+        return skills;
+    }
+    public void serSkills(List<Long> skills){
+        this.skills = skills;
+    }
+
+    public String getCity(){
+        return city;
+    }
+
+    public void setCity(String city){
+        this.city = city;
     }
 }
